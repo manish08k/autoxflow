@@ -1,0 +1,6 @@
+# 22. Preserve explicitly empty HTTP bodies
+
+body = config.get(
+    "body",
+    input_data.get("body")
+)
