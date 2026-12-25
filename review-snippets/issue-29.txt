@@ -1,0 +1,22 @@
+# 29. Enforce outbound destination security
+
+File: core/ssrf_guard.py
+import os
+import httpx
+
+def create_secure_http_client():
+    proxy = os.environ.get("SSRF_EGRESS_PROXY")
+
+    if not proxy:
+        raise RuntimeError(
+            "Secure outbound proxy is not configured"
+        )
+
+    return httpx.AsyncClient(
+        proxy=proxy,
+        trust_env=False,
+        follow_redirects=False,
+        timeout=30
+    )
+
+The proxy must independently enforce destination restrictions at connection time. Network policies must prevent bypassing it. This client configuration alone is not a complete SSRF fix.
