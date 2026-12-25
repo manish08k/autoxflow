@@ -1,0 +1,21 @@
+# 24. Correct boolean conversion
+
+def to_bool(value):
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+
+        if normalized in {"true", "yes", "1", "on"}:
+            return True
+
+        if normalized in {"false", "no", "0", "off", ""}:
+            return False
+
+        raise ValueError("Invalid boolean value")
+
+    return bool(value)
+
+if operator == "is_true":
+    return to_bool(item_val)
+
+if operator == "is_false":
+    return not to_bool(item_val)
