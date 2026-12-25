@@ -1,0 +1,11 @@
+# 27. Authorize DLQ abandonment
+
+entry = await authorize_dlq_entry(
+    db,
+    entry_id,
+    authenticated_organization_id
+)
+
+entry.status = "abandoned"
+
+await db.commit()
