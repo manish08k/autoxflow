@@ -1,0 +1,12 @@
+# 28. Prevent approver identity spoofing
+
+File: api/routes/executions.py
+approval_data = {
+    "approved": request.approved,
+    "approved_by": str(current_user.id),
+    "approved_at": datetime.now(
+        timezone.utc
+    ).isoformat()
+}
+
+Do not accept approved_by from the request body.
