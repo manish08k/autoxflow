@@ -1,0 +1,14 @@
+# 25. Resolve transform expressions
+
+@register_node("core.transform")
+async def core_transform(
+    config, input_data, credential_id, db
+):
+    mapping = config.get("mapping") or {}
+
+    return {
+        key: interpolate(expression, input_data)
+        for key, expression in mapping.items()
+    }
+
+Import the interpolation helper from fix 11.
