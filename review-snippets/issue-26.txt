@@ -1,0 +1,24 @@
+# 26. Authorize DLQ replay
+
+File: api/routes/dlq.py, core/dlq.py
+async def authorize_dlq_entry(
+    db, entry_id, organization_id
+):
+    entry = await db.get(DeadLetterEntry, entry_id)
+
+    if entry is None:
+        raise HTTPException(404, "Entry not found")
+
+    workflow = await db.get(
+        Workflow, entry.workflow_id
+    )
+
+    if (
+        workflow is None
+        or workflow.organization_id != organization_id
+    ):
+        raise HTTPException(404, "Entry not found")
+
+    return entry
+
+Use the actual DLQ model and organization field names.
