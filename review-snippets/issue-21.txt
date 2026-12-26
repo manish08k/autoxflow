@@ -1,0 +1,7 @@
+# 21. Support JSON array request bodies
+
+if isinstance(body, str):
+    kwargs["content"] = body.encode()
+
+elif body is not None:
+    kwargs["json"] = body
