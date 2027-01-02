@@ -74,7 +74,7 @@ Thanks to everyone who has contributed to AutoXFlow!
 - DAG-based execution
 - Parallel node execution
 - Conditional branching
-- Scheduled workflows
+- Scheduled workflows (use a timezone such as `Europe/Paris`; defaults to `UTC`). Unknown timezones return HTTP 400 before the schedule is saved.
 - Event-triggered workflows
 - API-triggered workflows
 - Long-running workflow support

@@ -3,6 +3,7 @@ import uuid
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
+from pytz import UnknownTimeZoneError, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
@@ -55,6 +56,12 @@ async def create_schedule(
         from croniter import croniter
         if not croniter.is_valid(body.cron_expression):
             raise HTTPException(status_code=400, detail="Invalid cron expression")
+
+    # APScheduler resolves named timezones with pytz when registering cron jobs.
+    try:
+        timezone(body.timezone)
+    except UnknownTimeZoneError as exc:
+        raise HTTPException(status_code=400, detail="Invalid timezone") from exc
 
     schedule = Schedule(
         id=str(uuid.uuid4()),
